@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Env
+.venv/
+venv/
+
+# Config
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# RAG / vector db
+chroma_db/
+chroma/
+faiss_index/
+vectorstore/
+*.sqlite3
+
+# model / data
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.pkl 

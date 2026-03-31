@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  rag-agent:
+    build: .
+    container_name: rag-agent
+    ports:
+      - "8000:8000"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.zhizengzeng.com/v1}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+      CHAT_MODEL: ${CHAT_MODEL:-gpt-4o-mini}
+      COLLECTION_NAME: ${COLLECTION_NAME:-capital_book}
+      TOP_K: ${TOP_K:-3}
+    volumes:
+      - ./chroma_db:/app/chroma_db
+      - ./data:/app/data
+    restart: unless-stopped
